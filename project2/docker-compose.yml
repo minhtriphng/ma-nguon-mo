@@ -1,0 +1,15 @@
+services:
+  postgres:
+    image: postgres:15
+    container_name: postgres-project-2
+    restart: always
+    ports:
+      - "5436:5432"
+    environment:
+      POSTGRES_USER: tri
+      POSTGRES_PASSWORD: 1
+      POSTGRES_DB: my_store
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+volumes:
+  postgres_data:
