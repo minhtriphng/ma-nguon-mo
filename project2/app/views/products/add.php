@@ -1,4 +1,4 @@
-<?php include __DIR__ . '/../shares/header.php'; ?>
+<?php $pageTitle = 'Thêm sản phẩm'; $layout = 'page'; include __DIR__ . '/../shares/header.php'; ?>
 
 <h1>Thêm sản phẩm mới</h1>
 <?php if (!empty($errors)): ?>
@@ -12,6 +12,7 @@
 <?php endif; ?>
 
 <form enctype="multipart/form-data" method="POST" action="/Product/save">
+    <input type="hidden" name="token" value="<?= $_SESSION['cart_token'] ?>">
     <div class="form-group">
         <label for="name">Tên sản phẩm:</label>
         <input type="text" id="name" name="name" class="form-control" required>

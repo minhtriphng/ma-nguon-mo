@@ -3,8 +3,7 @@
 $path = parse_url($_SERVER['REQUEST_URI'] ?? '/', PHP_URL_PATH) ?: '/';
 $path = rawurldecode($path);
 
-// Cho phép tải trực tiếp các file tĩnh nếu chúng tồn tại (css, js, images...)
-// Vì file index.php đang nằm ở gốc, nên ta check trong thư mục public hoặc gốc
+// Tìm các file tĩnh nếu chúng tồn tại (css, js, images...)
 $filePath = realpath(__DIR__ . $path);
 
 if ($filePath !== false && is_file($filePath)) {

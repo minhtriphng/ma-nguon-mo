@@ -1,4 +1,4 @@
-<?php include __DIR__ . '/../shares/header.php'; ?>
+<?php $pageTitle = 'Sửa sản phẩm'; $layout = 'page'; include __DIR__ . '/../shares/header.php'; ?>
 
 <h1>Sửa sản phẩm</h1>
 <?php if (!empty($errors)): ?>
@@ -12,6 +12,7 @@
 <?php endif; ?>
 
 <form enctype="multipart/form-data" method="POST" action="/Product/update">
+    <input type="hidden" name="token" value="<?= $_SESSION['cart_token'] ?>">
     <!-- Thẻ input ẩn chứa ID để Controller biết đang sửa sản phẩm nào -->
     <input type="hidden" name="id" value="<?php echo $product->id; ?>">
     

@@ -9,13 +9,26 @@ class ProductModel
         $this->conn = $db;
     }
 
-    public function getProducts()
+    public function getProducts(string $search = '', int $categoryId = 0)
     {
         $query = "SELECT p.id, p.name, p.description, p.price, p.image, c.name as category_name
                   FROM " . $this->table_name . " p
                   LEFT JOIN category c ON p.category_id = c.id";
-        $stmt = $this->conn->prepare($query);
-        $stmt->execute();
+        $conditions = [];
+        $params = [];
+        if ($search !== '') {
+            $conditions[] = 'strpos(lower(p.name), lower(:search)) > 0';
+            $params['search'] = $search;
+        }
+        if ($categoryId > 0) {
+            $conditions[] = 'p.category_id = :category';
+            $params['category'] = $categoryId;
+        }
+        if ($conditions) {
+            $query .= ' WHERE ' . implode(' AND ', $conditions);
+        }
+        $stmt = $this->conn->prepare($query . ' ORDER BY p.id DESC');
+        $stmt->execute($params);
         $result = $stmt->fetchAll(PDO::FETCH_OBJ);
         return $result;
     }
